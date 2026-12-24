@@ -1,0 +1,16 @@
+# 构建产物（二进制请走 Release，不要提交）
+out/
+dist/
+*.Astr
+*.tar.gz
+*.deb
+*.log
+*.bak
+*.bak_*
+*.orig
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.exe
+*.dll
