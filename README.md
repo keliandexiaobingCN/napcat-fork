@@ -58,6 +58,47 @@ python build/repack.py <base_payload.tar.gz> [outdir]
 
 脚本把仓库里的 `napcat/` 覆盖进底包，输出新的 payload `.tar.gz`。
 
+## 从 git 更新
+
+### 1. 获取最新代码
+
+```bash
+git clone https://github.com/keliandexiaobingCN/napcat-fork.git
+cd napcat-fork
+# 之后更新：
+git pull origin main
+```
+
+### 2. 更新失败怎么办
+
+| 现象 / 报错 | 原因 | 处理 |
+|---|---|---|
+| `fatal: refusing to merge unrelated histories` / `have diverged` / `non-fast-forward` | 仓库历史被重写过（压缩为单条提交），本地旧克隆与远端分叉 | `git fetch origin` 后 `git reset --hard origin/main`（本地有改动就先 `git stash`） |
+| `Could not resolve host` / 连接超时 / TLS 错误 | 网络问题（代理/墙） | 重试；或配置代理 `git config --global http.proxy http://127.0.0.1:7890` 后再 `git pull` |
+| `Authentication failed` / 403 | GitHub 凭据过期或无权限 | 重新登录（Git Credential Manager）或改用 HTTPS + PAT |
+| 拉下来了但设备还是旧版本 | 只更新了仓库，没同步到设备 | 按下面「同步到设备」执行；或直接用 `build/repack.py` 重新打包后覆盖 |
+| 更新后启动异常 | 覆盖不完整 / 残留旧文件 | 恢复备份（安装时旧文件有 `.bak*`），或 `git reset --hard v4.18.52` 回到本次发布版本 |
+
+### 3. 同步到设备（Android proot 场景）
+
+```bash
+# 以实际路径为准：B=/data/data/com.astrbot.astrbot_bubble/files
+# BR=$B/usr/var/lib/proot-distro/installed-rootfs/ubuntu
+adb push napcat/napcat.mjs /sdcard/Download/napcat.mjs
+adb shell "su -c 'cp <BR>/root/napcat/napcat.mjs <BR>/root/napcat/napcat.mjs.bak && cp /sdcard/Download/napcat.mjs <BR>/root/napcat/napcat.mjs'"
+# 重启 NapCat 后验证：
+# 启动日志应显示 NapCat.Core Version: 4.18.52，WebUI 版本接口返回 4.18.52
+```
+
+### 4. 回滚
+
+```bash
+git fetch --tags
+git checkout v4.18.52      # 回到本次发布
+# 或
+git reset --hard origin/main
+```
+
 ## 目录结构
 
 ```
