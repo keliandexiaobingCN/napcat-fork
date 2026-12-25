@@ -166,18 +166,18 @@
 <script id="nc-notice-script">
 (function () {
   var VERSION = "v4.18.54";
-  var REV = "1";
+  var REV = "2";
   var KEY = "ncbypass-notice-" + VERSION + "-" + REV;
   var TITLE = "NapCat v4.18.54";
   var LINES = [
-    "新增反检测中间层：隐藏 TracerPid / Seccomp 等 ptrace 痕迹",
-    "清理 /proc/self/maps 中的 Android 路径与注入器痕迹",
-    "伪装内核版本、主机名、CPU 与挂载信息为 Debian 环境",
-    "隐藏 /sys/fs/selinux 等 Android 特征",
-    "Container / JS / Cmdline / Maps / Window 五组反检测生效",
-    "运行库改名 libqt5quick.so，路径去除 napcat 字样",
-    "补齐 3.2.35 与 3.2.36 的偏移表（QAe）更新",
-    "已完美兼容 35 及 36 版本，如有报错可能是因为手机太老或其他原因"
+    "更新源改为 keliandexiaobingCN/napcat-fork，支持 Release 的 NapCat.Shell.zip 更新",
+    "修复 WebUI 版本号显示为 vv 的问题，当前版本统一显示为 v4.18.54",
+    "恢复 WebUI 启动提示弹窗（仅在 QQ 登录成功后提示一次）",
+    "修复直接访问 /webui/config 等子页面时提示 unknown error 的问题",
+    "About 页 WebUI 版本同步为 4.18.54，仓库链接改为个人仓库",
+    "安装脚本支持直接传入 Linux QQ 下载链接：sh install.sh <qqlinux版本下载链接>",
+    "文档移除 root 要求，默认安装目录改为用户目录",
+    "新增可移植 launcher 中间层与 x86_64 Linux 支持"
   ];
   var HINT = "仅提示一次，QQ 登录成功后出现";
   var POLL_MS = 1500;

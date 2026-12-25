@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/badge/version-4.18.54-blue)](https://github.com/keliandexiaobingCN/napcat-fork/releases)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-arm64%20Linux-green)](#)
+[![Platform](https://img.shields.io/badge/platform-arm64%20%2F%20x86_64%20Linux-green)](#)
 [![Release](https://img.shields.io/github/v/release/keliandexiaobingCN/napcat-fork?color=orange)](https://github.com/keliandexiaobingCN/napcat-fork/releases)
 
 > ⚠️ **非官方版本，请注意辨别**
@@ -11,7 +11,7 @@
 
 ## 简介
 
-在 NapCat 4.18.41 基础上继续维护的个人改版，面向 arm64 Linux（含 Android proot）环境，做了反检测加固与 QQ 版本适配。
+在 NapCat 4.18.41 基础上继续维护的个人改版，面向 arm64 Linux（含 Android proot）与 x86_64 Linux 环境，做了反检测加固与 QQ 版本适配。
 
 ## 特性
 
@@ -22,6 +22,7 @@
 | 🧹 | 日志修复 | 修复日志清理竞态导致的 `File already deleted` 警告 |
 | 🔄 | 兼容性 | 兼容 35 及 36 版本 |
 | 📦 | 通用安装包 | 自带依赖与反检测中间层，一条命令安装 |
+| 🖥️ | x86_64 支持 | 可移植 `launcher.c` 中间层与交叉编译支持（测试） |
 
 ## 环境要求
 

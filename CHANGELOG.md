@@ -6,6 +6,8 @@
 
 - 更新页面与版本检测指向本仓库（`keliandexiaobingCN/napcat-fork`），修复版本号重复 `v` 显示
 - 恢复 WebUI 更新提示弹窗（仅提示一次）
+- 修复直接访问 `/webui/config` 等子页面时因安装路径隐藏目录导致的 `unknown error`
+- 新增可移植 `launcher.c` 中间层与 x86_64 Linux 支持（测试）
 - 通用安装脚本支持直接传入 Linux QQ 下载链接（`sh install.sh <qqlinux版本下载链接>`）
 - 移除 root 相关要求与说明，默认安装到用户目录
 
