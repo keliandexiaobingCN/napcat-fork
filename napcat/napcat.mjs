@@ -8746,11 +8746,7 @@ async function sO(t, e, n) {
   const r = `${t}/${e}/${n || "auto"}`, i = lC.get(r);
   if (i && Date.now() - i.timestamp < IQ)
     return { tags: i.tags, mirror: i.mirror };
-  const o = `https://github.com/${t}/${e}.git/info/refs?service=git-upload-pack`, s = (l) => l.split(`
-`).map((d) => {
-    const f = d.match(/refs\/tags\/(.+)$/);
-    return f ? f[1] : void 0;
-  }).filter((d) => d !== void 0 && !d.endsWith("^{}")), a = async (l, d) => {
+  const o = `https://github.com/${t}/${e}.git/info/refs?service=git-upload-pack`, s = (l) => (l.match(/refs\/tags\/[^\s]+/g) || []).map((d) => d.slice(10)).filter((d) => !d.endsWith("^{}")), a = async (l, d) => {
     try {
       const f = await Js(
         Mt.HttpGetText(l),
@@ -8762,6 +8758,15 @@ async function sO(t, e, n) {
     }
     return null;
   };
+  if (!n) {
+    const l = await a(o, "https://github.com");
+    if (l)
+      return lC.set(r, {
+        tags: l.tags,
+        mirror: l.mirror,
+        timestamp: Date.now()
+      }), l;
+  }
   let c = [];
   n ? c = [n] : c = await TE();
   const u = c.map((l) => {
