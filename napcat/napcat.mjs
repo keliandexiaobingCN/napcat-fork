@@ -8386,7 +8386,7 @@ class cQ {
       }
   }
 }
-const uQ = {}, Vu = typeof uQ < "u" && "4.18.52" || "1.0.0-dev", lQ = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
+const uQ = {}, Vu = typeof uQ < "u" && "4.18.53" || "1.0.0-dev", lQ = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
 function Yw(t) {
   if (!t || typeof t != "string")
     return { valid: !1, normalized: "1.0.0-dev", major: 1, minor: 0, patch: 0, prerelease: "dev", buildmetadata: null };
@@ -41609,7 +41609,7 @@ const Ke = {
     QQLoginList: [],
     NewQQLoginList: []
   },
-  NapCatVersion: "v4.18.52",
+  NapCatVersion: "v4.18.53",
   WebUiConfigQuickFunction: async () => {
   }
 }, pe = {

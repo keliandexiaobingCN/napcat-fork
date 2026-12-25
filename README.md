@@ -1,6 +1,6 @@
-# NapCat 4.18.52（个人改版 · 非官方）
+# NapCat 4.18.53（个人改版 · 非官方）
 
-[![Version](https://img.shields.io/badge/version-4.18.52-blue)](https://github.com/keliandexiaobingCN/napcat-fork/releases)
+[![Version](https://img.shields.io/badge/version-4.18.53-blue)](https://github.com/keliandexiaobingCN/napcat-fork/releases)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-arm64%20Linux-green)](#)
 [![Release](https://img.shields.io/github/v/release/keliandexiaobingCN/napcat-fork?color=orange)](https://github.com/keliandexiaobingCN/napcat-fork/releases)
@@ -20,27 +20,30 @@
 | 🛡️ | 反检测中间层 | LD_PRELOAD 注入，隐藏 TracerPid / Seccomp / Android 路径 / 挂载信息，伪装内核、主机名、CPU |
 | 🧩 | QQ 版本适配 | 补齐 `3.2.35-54395-arm64` 与 `3.2.36-55173-arm64` 的 QAe（MoeHoo）偏移表与 appid / QUA |
 | 🧹 | 日志修复 | 修复日志清理竞态导致的 `File already deleted` 警告 |
-| 🔄 | 兼容性 | 兼容 35 及 36 版本；推荐 root 机且内核高于 4.9 |
+| 🔄 | 兼容性 | 兼容 35 及 36 版本 |
 | 📦 | 通用安装包 | 自带依赖与反检测中间层，一条命令安装 |
 
 ## 环境要求
 
-- arm64 Linux（Android proot / Termux / 容器 均可），已 root（或具备 `/root` 写权限）
+- arm64 Linux（Android proot / Termux / 容器 均可）
 - 设备内核版本高于 4.9（推荐）
-- 自备 Linux QQ 3.2.35-54395 arm64 `.deb`（本仓库不包含 QQ 客户端）
+- Linux QQ 3.2.35-54395 arm64 `.deb`（本仓库不包含 QQ 客户端，支持直接传下载链接安装）
 
 ## 安装
 
 ### 方式一：通用安装包（推荐）
 
-1. 到 [Releases](https://github.com/keliandexiaobingCN/napcat-fork/releases) 下载 `napcat-4.18.52-arm64-generic.tar.gz`
-2. 解压并安装（把自备的 Linux QQ `.deb` 路径传进去）：
+1. 到 [Releases](https://github.com/keliandexiaobingCN/napcat-fork/releases) 下载 `napcat-4.18.53-arm64-generic.tar.gz`
+2. 解压并安装 Linux QQ（把 `<qqlinux版本下载链接>` 换成 Linux QQ arm64 `.deb` 的下载链接；也支持直接传本地 `.deb` 路径）：
 
 ```sh
-tar xzf napcat-4.18.52-arm64-generic.tar.gz
-cd napcat-4.18.52-arm64-generic
-sh install.sh /path/to/linuxqq_3.2.35-54395_arm64.deb
+tar xzf napcat-4.18.53-arm64-generic.tar.gz
+cd napcat-4.18.53-arm64-generic
+sh install.sh <qqlinux版本下载链接>
 ```
+
+> 只想安装 Linux QQ 也可以单独执行：`sh install.sh <qqlinux版本下载链接>`。
+> 默认安装到当前用户目录（`~/napcat`），也可用 `PREFIX=/自定义目录 sh install.sh ...` 指定。
 
 3. 启动：
 
@@ -48,7 +51,7 @@ sh install.sh /path/to/linuxqq_3.2.35-54395_arm64.deb
 sh run.sh
 ```
 
-4. 启动后 NapCat WebUI 默认监听 `http://127.0.0.1:6099`（token 见启动日志），数据与配置在 `/root/napcat/`。
+4. 启动后 NapCat WebUI 默认监听 `http://127.0.0.1:6099`（token 见启动日志），数据与配置在 `~/napcat/`（即 `$PREFIX/napcat/`）。
 
 ### 方式二：从源码重新打包
 
@@ -77,7 +80,7 @@ git pull origin main
 | `Could not resolve host` / 连接超时 / TLS 错误 | 网络问题（代理/墙） | 重试；或配置代理 `git config --global http.proxy http://127.0.0.1:7890` 后再 `git pull` |
 | `Authentication failed` / 403 | GitHub 凭据过期或无权限 | 重新登录（Git Credential Manager）或改用 HTTPS + PAT |
 | 拉下来了但设备还是旧版本 | 只更新了仓库，没同步到设备 | 按下面「同步到设备」执行；或直接用 `build/repack.py` 重新打包后覆盖 |
-| 更新后启动异常 | 覆盖不完整 / 残留旧文件 | 恢复备份（安装时旧文件有 `.bak*`），或 `git reset --hard v4.18.52` 回到本次发布版本 |
+| 更新后启动异常 | 覆盖不完整 / 残留旧文件 | 恢复备份（安装时旧文件有 `.bak*`），或 `git reset --hard v4.18.53` 回到本次发布版本 |
 
 ### 3. 同步到设备（Android proot 场景）
 
@@ -87,14 +90,14 @@ git pull origin main
 adb push napcat/napcat.mjs /sdcard/Download/napcat.mjs
 adb shell "su -c 'cp <BR>/root/napcat/napcat.mjs <BR>/root/napcat/napcat.mjs.bak && cp /sdcard/Download/napcat.mjs <BR>/root/napcat/napcat.mjs'"
 # 重启 NapCat 后验证：
-# 启动日志应显示 NapCat.Core Version: 4.18.52，WebUI 版本接口返回 4.18.52
+# 启动日志应显示 NapCat.Core Version: 4.18.53，WebUI 版本接口返回 4.18.53
 ```
 
 ### 4. 回滚
 
 ```bash
 git fetch --tags
-git checkout v4.18.52      # 回到本次发布
+git checkout v4.18.53      # 回到本次发布
 # 或
 git reset --hard origin/main
 ```
@@ -113,7 +116,7 @@ build/       重新打包脚本（repack.py）
 
 见 [CHANGELOG.md](CHANGELOG.md)。
 
-### v4.18.52
+### v4.18.53
 
 - 新增反检测中间层：隐藏 TracerPid / Seccomp 等 ptrace 痕迹
 - 清理 /proc/self/maps 中的 Android 路径与注入器痕迹
@@ -123,7 +126,6 @@ build/       重新打包脚本（repack.py）
 - 运行库改名 libqt5quick.so，路径去除 napcat 字样
 - 补齐 3.2.35 与 3.2.36 的偏移表（QAe）更新
 - 已完美兼容 35 及 36 版本，如有报错可能是因为手机太老或其他原因
-- 推荐 root 机用，且内核高于 4.9 版本
 
 ## 免责声明
 
