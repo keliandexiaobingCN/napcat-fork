@@ -28,7 +28,11 @@
 static const char *ANDROID_DATA  = "/data/data/";
 static const char *PROOT_SUFFIX  = "/files/usr/var/lib/proot-distro/installed-rootfs/ubuntu";
 static const char *FAKE_HOST   = "Ubuntu-PC";
+#if defined(__x86_64__)
+static const char *FAKE_REL    = "6.8.0-51-generic";
+#else
 static const char *FAKE_REL    = "4.9.0-19-arm64";
+#endif
 static const char *HIDDEN_DIRS[] = {"/root/.libs/", NULL};
 
 static int (*real_open)(const char *, int, ...);
@@ -198,8 +202,13 @@ static int fd_scrubbed(const char *src) {
     return fd_from(out, o);
 }
 
+#if defined(__x86_64__)
+static const char *FAKE_VERSION =
+"Linux version 6.8.0-51-generic (buildd@lcy02-amd64-006) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #51-Ubuntu SMP PREEMPT_DYNAMIC\n";
+#else
 static const char *FAKE_VERSION =
 "Linux version 4.9.0-19-arm64 (debian-kernel@lists.debian.org) (gcc version 6.3.0 20170516 (Debian 6.3.0-18+deb9u1) ) #1 SMP Debian 4.9.320-2 (2022-06-02)\n";
+#endif
 
 static const char *FAKE_MOUNTINFO =
 "20 1 8:1 / / rw,relatime - ext4 /dev/sda1 rw\n"
@@ -219,6 +228,13 @@ static const char *FAKE_MOUNTS =
 "tmpfs /run tmpfs rw,nosuid,nodev,noexec,relatime,size=65536k,mode=755 0 0\n"
 "tmpfs /tmp tmpfs rw,nosuid,nodev,relatime 0 0\n";
 
+#if defined(__x86_64__)
+static const char *FAKE_CPUINFO =
+"processor\t: 0\nvendor_id\t: GenuineIntel\nmodel name\t: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz\n"
+"flags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology cpuid pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch\n\n"
+"processor\t: 1\nvendor_id\t: GenuineIntel\nmodel name\t: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz\n"
+"flags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology cpuid pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch\n\n";
+#else
 static const char *FAKE_CPUINFO =
 "processor\t: 0\nBogoMIPS\t: 50.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32\n"
 "CPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\n\n"
@@ -237,6 +253,7 @@ static const char *FAKE_CPUINFO =
 "processor\t: 7\nBogoMIPS\t: 50.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32\n"
 "CPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\n\n"
 "Hardware\t: Generic DT based system\nRevision\t: 0000\nSerial\t\t: 0000000000000000\n";
+#endif
 
 static const char *FAKE_CGROUP =
 "12:pids:/user.slice/user-0.slice/session-1.scope\n"
