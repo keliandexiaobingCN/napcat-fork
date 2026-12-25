@@ -70984,7 +70984,7 @@ async function S0e(t, e, n, r) {
   }), jn.use("/api", Ar);
   const d = fn(e.staticPath, "index.html");
   jn.all(/\/webui\/(.*)/, (f, m) => {
-    m.sendFile(d);
+    m.sendFile("index.html", { root: e.staticPath, dotfiles: "allow" });
   }), jn.all("/", (f, m) => {
     m.status(301).header("Location", "/webui").send();
   }), jn.use((f, m, h, y) => {
