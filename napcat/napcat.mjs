@@ -8386,7 +8386,7 @@ class cQ {
       }
   }
 }
-const uQ = {}, Vu = typeof uQ < "u" && "4.18.53" || "1.0.0-dev", lQ = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
+const uQ = {}, Vu = typeof uQ < "u" && "4.18.54" || "1.0.0-dev", lQ = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
 function Yw(t) {
   if (!t || typeof t != "string")
     return { valid: !1, normalized: "1.0.0-dev", major: 1, minor: 0, patch: 0, prerelease: "dev", buildmetadata: null };
@@ -8501,7 +8501,7 @@ let Vi = { ...fQ }, sm = null, Ol = null;
 const hQ = 1800 * 1e3;
 let Xw = 0;
 async function mQ(t, e = 5e3) {
-  const r = hu("https://github.com/NapNeko/NapCatQQ/releases/latest", t), i = Date.now();
+  const r = hu("https://github.com/keliandexiaobingCN/napcat-fork/releases/latest", t), i = Date.now();
   return new Promise((o) => {
     try {
       const s = new URL(r), a = s.protocol === "https:", u = (a ? Wu : yc).request({
@@ -8998,7 +8998,7 @@ function MQ(t) {
   }
 }
 async function lO(t) {
-  return sO("NapNeko", "NapCatQQ", t);
+  return sO("keliandexiaobingCN", "napcat-fork", t);
 }
 async function BQ(t) {
   const { tags: e } = await lO(t);
@@ -25616,7 +25616,7 @@ class VK {
     const n = KK[e + "-" + Lw.arch()];
     if (!n) {
       const r = `[Core] [Packet] PacketBackend 不支持当前QQ版本架构：${e}-${Lw.arch()}，
-            请参照 https://github.com/NapNeko/NapCatQQ/releases/tag/v${Vu} 配置正确的QQ版本！`;
+            请参照 https://github.com/keliandexiaobingCN/napcat-fork/releases/tag/v${Vu} 配置正确的QQ版本！`;
       return this.logger.logError(r), this.errStack.push(r), !1;
     }
     if (this.core.configLoader.configData.packetBackend === "disable") {
@@ -41609,7 +41609,7 @@ const Ke = {
     QQLoginList: [],
     NewQQLoginList: []
   },
-  NapCatVersion: "v4.18.53",
+  NapCatVersion: "4.18.54",
   WebUiConfigQuickFunction: async () => {
   }
 }, pe = {
@@ -62989,7 +62989,7 @@ const $he = (t, e) => {
       }
     if (d)
       try {
-        const { artifacts: v, mirror: S } = await NQ("NapNeko", "NapCatQQ", "build.yml", "main", 10, s), A = pe.getWorkingEnv() === _0.Framework ? "NapCat.Framework" : "NapCat.Shell";
+        const { artifacts: v, mirror: S } = await NQ("keliandexiaobingCN", "napcat-fork", "build.yml", "main", 10, s), A = pe.getWorkingEnv() === _0.Framework ? "NapCat.Framework" : "NapCat.Shell";
         !s && S && (u = S), c = v.filter((U) => U && U.name === A).map((U) => ({
           tag: `action-${U.id}`,
           type: "action",
@@ -64375,7 +64375,7 @@ const ege = async (t, e) => {
       if (isNaN(x))
         throw new Error(`Invalid action version format: ${s}`);
       Gt?.log(`[NapCat Update] Downloading action artifact from run: ${x}`);
-      const g = o.replace(".zip", ""), v = `https://nightly.link/NapNeko/NapCatQQ/actions/runs/${x}/${g}.zip`;
+      const g = o.replace(".zip", ""), v = `https://nightly.link/keliandexiaobingCN/napcat-fork/actions/runs/${x}/${g}.zip`;
       u = s, Gt?.log(`[NapCat Update] Action artifact URL: ${v}`);
       try {
         c = await Jw(v, {
@@ -64388,7 +64388,7 @@ const ege = async (t, e) => {
         Gt?.logWarn("[NapCat Update] All nightly.link mirrors failed, using original URL"), c = v;
       }
     } else {
-      const x = await AQ("NapNeko", "NapCatQQ", s, {
+      const x = await AQ("keliandexiaobingCN", "napcat-fork", s, {
         assetNames: [o, "NapCat.Framework.zip", "NapCat.Shell.zip"],
         fetchChangelog: !1,
         // 不需要 changelog，避免 API 调用
@@ -67152,7 +67152,7 @@ const Gge = async (t, e) => {
   };
   try {
     let i, o;
-    n === "raw" ? (i = Hg, o = "https://raw.githubusercontent.com/NapNeko/NapCatQQ/main/README.md") : (i = CE.filter((l) => l), o = "https://github.com/NapNeko/NapCatQQ/releases/latest"), i.includes("") || (i = ["", ...i]), r({
+    n === "raw" ? (i = Hg, o = "https://raw.githubusercontent.com/keliandexiaobingCN/napcat-fork/main/README.md") : (i = CE.filter((l) => l), o = "https://github.com/keliandexiaobingCN/napcat-fork/releases/latest"), i.includes("") || (i = ["", ...i]), r({
       type: "start",
       total: i.length,
       message: `开始测试 ${i.length} 个镜像源...`
@@ -67196,7 +67196,7 @@ const Gge = async (t, e) => {
   try {
     const { mirror: n, type: r = "file" } = t.body;
     let i;
-    r === "raw" ? i = "https://raw.githubusercontent.com/NapNeko/NapCatQQ/main/README.md" : i = "https://github.com/NapNeko/NapCatQQ/releases/latest";
+    r === "raw" ? i = "https://raw.githubusercontent.com/keliandexiaobingCN/napcat-fork/main/README.md" : i = "https://github.com/keliandexiaobingCN/napcat-fork/releases/latest";
     const o = await uL(n || "", i, 5e3);
     return he(e, o);
   } catch (n) {
