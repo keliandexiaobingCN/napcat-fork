@@ -166,18 +166,15 @@
 <script id="nc-notice-script">
 (function () {
   var VERSION = "v4.18.54";
-  var REV = "2";
+  var REV = "3";
   var KEY = "ncbypass-notice-" + VERSION + "-" + REV;
   var TITLE = "NapCat v4.18.54";
   var LINES = [
-    "更新源改为 keliandexiaobingCN/napcat-fork，支持 Release 的 NapCat.Shell.zip 更新",
-    "修复 WebUI 版本号显示为 vv 的问题，当前版本统一显示为 v4.18.54",
-    "恢复 WebUI 启动提示弹窗（仅在 QQ 登录成功后提示一次）",
-    "修复直接访问 /webui/config 等子页面时提示 unknown error 的问题",
-    "About 页 WebUI 版本同步为 4.18.54，仓库链接改为个人仓库",
-    "安装脚本支持直接传入 Linux QQ 下载链接：sh install.sh <qqlinux版本下载链接>",
-    "文档移除 root 要求，默认安装目录改为用户目录",
-    "新增可移植 launcher 中间层与 x86_64 Linux 支持"
+    "更新源改为 keliandexiaobingCN/napcat-fork，支持从 Release 下载 NapCat.Shell.zip 更新",
+    "修复 WebUI 版本号重复 v 的显示问题",
+    "修复 WebUI 配置页等子页面直接访问时提示 unknown error 的问题",
+    "恢复 WebUI 启动提示弹窗（QQ 登录成功后提示一次）",
+    "修复已知问题"
   ];
   var HINT = "仅提示一次，QQ 登录成功后出现";
   var POLL_MS = 1500;
