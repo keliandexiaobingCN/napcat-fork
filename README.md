@@ -47,6 +47,7 @@ sh install.sh <qqlinux版本下载链接>
 
 > 只想安装 Linux QQ 也可以单独执行：`sh install.sh <qqlinux版本下载链接>`。
 > 默认安装到当前用户目录（`~/napcat`），也可用 `PREFIX=/自定义目录 sh install.sh ...` 指定。
+> 安装脚本会自动检测 `deps/` 中的离线依赖版本：宿主机已装版本不低于离线包时跳过旧依赖；若宿主机版本较低，会先检查在线新版本，有则自动下载安装新版本，没有或在线检查失败则回退安装离线包。
 
 3. 启动：
 
@@ -55,6 +56,21 @@ sh run.sh
 ```
 
 4. 启动后 NapCat WebUI 默认监听 `http://127.0.0.1:6099`（token 见启动日志），数据与配置在 `~/napcat/`（即 `$PREFIX/napcat/`）。
+
+### 方式一（x86_64，研发中，尚未测试）
+
+1. 下载 `napcat-4.18.54-x86_64-generic.tar.gz`
+2. 解压并安装 Linux QQ（支持下载链接或本地 `.deb`）：
+
+```sh
+tar xzf napcat-4.18.54-x86_64-generic.tar.gz
+cd napcat-4.18.54-x86_64-generic
+sh install.sh <qqlinux版本下载链接>
+```
+
+3. 启动：`sh run.sh`
+
+> ⚠️ Linux x86_64 版本尚未实际测试，可能存在 bug。x86_64 包已内置 153 个 Ubuntu 22.04（jammy）离线依赖（含 Xvfb、GTK3、libasound2 等），安装脚本同样会检测版本、跳过旧包并优先使用在线新版本。仓库内的安装脚本位于 `installer/install-arm64.sh` 与 `installer/install-x86_64.sh`。
 
 ### 方式二：从源码重新打包
 
